@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vocabulary Game - Topic 1 Lesson 2</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Arial,'Noto Sans TC',sans-serif;background:linear-gradient(135deg,#ffe66d,#ffd23f);min-height:100vh;color:#1f2937;display:flex;align-items:center;justify-content:center;padding:20px}.app{width:min(920px,100%);background:rgba(255,255,255,.92);border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:28px;overflow:hidden}.cover{text-align:center;padding:60px 20px}.cover h1{font-size:clamp(38px,7vw,72px);margin:0 0 18px;color:#111827}.cover p{font-size:22px;margin:0 0 36px;color:#374151}.btn{border:0;border-radius:18px;padding:16px 28px;font-size:20px;font-weight:800;cursor:pointer;background:#111827;color:white;box-shadow:0 8px 0 #374151;transition:.08s}.btn:active{transform:translateY(5px);box-shadow:0 3px 0 #374151}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px;flex-wrap:wrap}.badge{background:#111827;color:white;border-radius:999px;padding:10px 16px;font-weight:800}.progress{height:14px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:12px 0 26px}.bar{height:100%;width:0;background:#22c55e;transition:.25s}.question{text-align:center;background:#fff7cc;border:4px solid #111827;border-radius:24px;padding:28px 16px;margin-bottom:22px}.hanzi{font-size:56px;font-weight:900;line-height:1.05}.pinyin{font-size:24px;color:#374151;margin-top:8px}.prompt{font-size:20px;font-weight:800;color:#6b7280;margin-bottom:14px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.option{background:#fff;border:4px solid #d1d5db;border-radius:20px;padding:18px 14px;font-size:22px;font-weight:800;cursor:pointer;min-height:84px;display:flex;align-items:center;justify-content:center;text-align:center;transition:.12s}.option:hover{transform:translateY(-2px);border-color:#111827}.option.correct{border-color:#22c55e;background:#dcfce7}.option.wrong{border-color:#ef4444;background:#fee2e2}.feedback{display:none;margin-top:22px;border-radius:20px;padding:18px;text-align:center;font-size:22px;font-weight:900}.feedback.good{display:block;background:#dcfce7;color:#166534;border:4px solid #22c55e}.feedback.bad{display:block;background:#fee2e2;color:#991b1b;border:4px solid #ef4444}.answer{font-size:18px;margin-top:8px;color:#111827}.controls{text-align:center;margin-top:20px}.result{text-align:center;padding:35px 15px}.score{font-size:72px;font-weight:900;margin:18px 0;color:#111827}.small{font-size:18px;color:#4b5563}.hidden{display:none}.zhopt{line-height:1.25}.zhopt .c{font-size:30px}.zhopt .p{font-size:16px;color:#6b7280}@media(max-width:650px){.options{grid-template-columns:1fr}.hanzi{font-size:46px}.app{padding:18px}.question{padding:22px 10px}.option{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="cover" class="cover">
+    <h1>Welcome</h1>
+    <p>Vocabulary Game</p>
+    <button class="btn" onclick="startGame()">Start</button>
+  </section>
+  <section id="game" class="hidden">
+    <div class="top"><div class="badge" id="counter">Question 1 / 1</div><div class="badge" id="scoreBox">Score: 0</div></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="question">
+      <div class="prompt" id="prompt">Choose the correct meaning.</div>
+      <div class="hanzi" id="hanzi"></div>
+      <div class="pinyin" id="pinyin"></div>
+    </div>
+    <div class="options" id="options"></div>
+    <div id="feedback" class="feedback"></div>
+    <div class="controls"><button id="nextBtn" class="btn hidden" onclick="nextQuestion()">Next</button></div>
+  </section>
+  <section id="result" class="result hidden">
+    <h1>Finished!</h1>
+    <div class="score" id="finalScore"></div>
+    <p class="small" id="finalMsg"></p>
+    <button class="btn" onclick="startGame()">Play Again</button>
+  </section>
+</div>
+<script>
+const vocab = [
+  {zh:'早安',py:'zǎo’ān',en:'good morning'},
+  {zh:'今天',py:'jīntiān',en:'today'},
+  {zh:'好',py:'hǎo',en:'good'},
+  {zh:'謝謝',py:'xièxie',en:'thanks'},
+  {zh:'要',py:'yào',en:'want / have to'},
+  {zh:'去',py:'qù',en:'to go'},
+  {zh:'學',py:'xué',en:'to learn'},
+  {zh:'中文',py:'Zhōngwén',en:'Chinese language'},
+  {zh:'上課',py:'shàngkè',en:'to attend class / have a lesson'},
+  {zh:'對',py:'duì',en:'yes / correct'},
+  {zh:'班',py:'bān',en:'class group'},
+  {zh:'幾',py:'jǐ',en:'how many'},
+  {zh:'同學',py:'tóngxué',en:'classmate'},
+  {zh:'一起',py:'yìqǐ',en:'together'},
+  {zh:'走吧',py:'zǒu ba',en:'let’s go'},
+  {zh:'男生',py:'nánshēng',en:'boy / male student'},
+  {zh:'女生',py:'nǚshēng',en:'girl / female student'},
+  {zh:'一',py:'yī',en:'one'},
+  {zh:'二',py:'èr',en:'two'},
+  {zh:'三',py:'sān',en:'three'},
+  {zh:'四',py:'sì',en:'four'},
+  {zh:'五',py:'wǔ',en:'five'},
+  {zh:'六',py:'liù',en:'six'},
+  {zh:'七',py:'qī',en:'seven'},
+  {zh:'八',py:'bā',en:'eight'},
+  {zh:'九',py:'jiǔ',en:'nine'},
+  {zh:'十',py:'shí',en:'ten'},
+  {zh:'個',py:'ge',en:'measure word'},
+  {zh:'有',py:'yǒu',en:'to have / there is'},
+  {zh:'沒有',py:'méiyǒu',en:'do not have / there is not'},
+  {zh:'熊',py:'xióng',en:'bear'},
+  {zh:'兔子',py:'tùzi',en:'rabbit'},
+  {zh:'蛇',py:'shé',en:'snake'},
+  {zh:'烏龜',py:'wūguī',en:'turtle'},
+  {zh:'老虎',py:'lǎohǔ',en:'tiger'}
+];
+let questions=[], index=0, score=0, locked=false;
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startGame(){questions=shuffle(vocab).map((v,i)=>({...v,mode:i%2===0?'zh2en':'en2zh'}));index=0;score=0;locked=false;document.getElementById('cover').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render();}
+function makeOptions(q){let pool=shuffle(vocab.filter(v=>v.zh!==q.zh)).slice(0,3);return shuffle([q,...pool]);}
+function render(){locked=false;const q=questions[index];document.getElementById('counter').textContent=`Question ${index+1} / ${questions.length}`;document.getElementById('scoreBox').textContent=`Score: ${score}`;document.getElementById('bar').style.width=`${index/questions.length*100}%`;document.getElementById('feedback').className='feedback';document.getElementById('feedback').innerHTML='';document.getElementById('nextBtn').classList.add('hidden');const opts=makeOptions(q);const box=document.getElementById('options');box.innerHTML='';if(q.mode==='zh2en'){document.getElementById('prompt').textContent='Choose the correct meaning.';document.getElementById('hanzi').textContent=q.zh;document.getElementById('pinyin').textContent=q.py;opts.forEach(o=>addOption(o.en,o.en===q.en,q));}else{document.getElementById('prompt').textContent='Choose the correct Chinese word.';document.getElementById('hanzi').textContent=q.en;document.getElementById('pinyin').textContent='';opts.forEach(o=>addOption(`<div class="zhopt"><div class="c">${o.zh}</div><div class="p">${o.py}</div></div>`,o.zh===q.zh,q,true));}}
+function addOption(label,isCorrect,q,isHtml=false){const b=document.createElement('button');b.className='option';if(isHtml)b.innerHTML=label;else b.textContent=label;b.onclick=()=>check(b,isCorrect,q);document.getElementById('options').appendChild(b);}
+function check(btn,isCorrect,q){if(locked)return;locked=true;document.querySelectorAll('.option').forEach(o=>o.disabled=true);const fb=document.getElementById('feedback');if(isCorrect){score+=1;btn.classList.add('correct');fb.className='feedback good';fb.innerHTML='Correct!';}else{btn.classList.add('wrong');fb.className='feedback bad';fb.innerHTML=`Try again next time.<div class="answer">Correct answer: <b>${q.zh}</b> (${q.py}) = ${q.en}</div>`;document.querySelectorAll('.option').forEach(o=>{if(o.textContent.trim()===q.en || o.textContent.includes(q.zh))o.classList.add('correct')});}document.getElementById('scoreBox').textContent=`Score: ${score}`;document.getElementById('nextBtn').classList.remove('hidden');}
+function nextQuestion(){index++;if(index>=questions.length){finish();}else render();}
+function finish(){document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.remove('hidden');const percent=Math.round(score/questions.length*100);document.getElementById('finalScore').textContent=percent+'%';document.getElementById('finalMsg').textContent=percent>=90?'Excellent work!':percent>=70?'Good job! Practice one more time.':'Review the vocabulary and try again.';document.getElementById('bar').style.width='100%';}
+</script>
+</body>
+</html>
